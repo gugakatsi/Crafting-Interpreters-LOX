@@ -1,0 +1,39 @@
+class GeoForm {
+
+    init() {}
+
+    toStr() {
+        print(this.id);
+    }
+
+}
+
+class Rectangle < GeoForm { 
+    
+    init(x1, y1, x2, y2) {
+        this.id = "Rectangle";
+        this.x1 = x1;
+        this.y1 = y1;
+        this.x2 = x2;
+        this.y2 = y2;
+    }
+
+    area() {
+        var w = this.width();
+        var h = this.height();
+        return w*h;
+    }
+
+    width() {
+        return (this.x1 - this.x2);
+    }
+
+    height() {
+        return (this.y1 - this.y2);
+    }
+
+}
+
+var rect1 = Rectangle(10, 20, 20, 40);
+print(rect1.area());
+rect1.toStr();
