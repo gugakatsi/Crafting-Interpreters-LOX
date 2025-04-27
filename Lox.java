@@ -46,20 +46,25 @@ public class Lox {
     Scanner scanner = new Scanner(source);
     List<Token> tokens = scanner.scanTokens();
 
-     Parser parser = new Parser(tokens);
-     List<Stmt> statements = parser.parse();
+    Parser parser = new Parser(tokens);
+    List<Stmt> statements = parser.parse();
 
       // Stop if there was a syntax error.
      if (hadError) return;
 
-     System.out.println(new AstPrinter().print(expression));
-     interpreter.interpret(statements);
+    Resolver resolver = new Resolver(interpreter);
+    resolver.resolve(statements);
+
+    if (hadError) return;
+
+    System.out.println(new AstPrinter().print(expression));
+    interpreter.interpret(statements);
   }
 
   static void error(int line, String message) {
     report(line, "", message);
   }
-  
+
   private static void report(int line, String where,
                              String message) {
     System.err.println(
