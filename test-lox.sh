@@ -1,16 +1,24 @@
 #!/bin/bash
 
-# Root directory where your Java source files are
-SRC_DIR="/LOX-LANG/src"
+# CONFIGURATION
+OUT_DIR="./bin"
+MAIN_CLASS="LOXLANG.Lox"
 
-# Output directory for compiled .class files
-OUT_DIR="out"
+# Check if file argument is given
+if [ $# -eq 0 ]; then
+    echo "❗ Error: No .lox file provided."
+    echo "Usage: ./run_file.sh <path-to-file.lox>"
+    exit 1
+fi
 
-# Create the output directory if it doesn't exist
-mkdir -p "$OUT_DIR"
+LOX_FILE="$1"
 
-# Compile all Java files
-javac -d "$OUT_DIR" $(find $SRC_DIR -name "*.java")
+# Check if the file exists
+if [ ! -f "$LOX_FILE" ]; then
+    echo "❗ Error: File '$LOX_FILE' does not exist."
+    exit 1
+fi
 
-# Run the Lox interpreter
-java -cp "$OUT_DIR" Lox "$@"
+# 1. Run interpreter with file as argument
+echo "🚀 Running LOXLANG on $LOX_FILE..."
+java -cp "$OUT_DIR" "$MAIN_CLASS" "$LOX_FILE"
