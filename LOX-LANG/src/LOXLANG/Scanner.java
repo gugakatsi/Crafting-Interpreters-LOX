@@ -1,9 +1,11 @@
+package LOXLANG;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.craftinginterpreters.lox.TokenType.*; 
+import static LOXLANG.TokenType.*; 
 
 class Scanner {
     private final String source;
@@ -112,7 +114,7 @@ class Scanner {
                 number();
             } else if (isAlpha(c)) {
                 identifier();
-            else {
+            } else {
                 Lox.error(line, "Unexpected character.");
             }
             break;

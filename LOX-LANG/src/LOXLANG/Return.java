@@ -1,3 +1,5 @@
+package LOXLANG;
+
 class Return extends RuntimeException {
     final Object value;
 

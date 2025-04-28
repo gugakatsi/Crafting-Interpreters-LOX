@@ -1,8 +1,10 @@
+package LOXLANG;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import static com.craftinginterpreters.lox.TokenType.*;
+import static LOXLANG.TokenType.*;
 
 class Parser {
     private static class ParseError extends RuntimeException {}

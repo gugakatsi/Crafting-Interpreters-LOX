@@ -1,3 +1,5 @@
+package LOXLANG;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -129,6 +131,8 @@ class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
     @Override
     public Void visitClassStmt(Stmt.Class stmt) {
+        Object superclass = null;
+        
         if (stmt.superclass != null &&
             stmt.name.lexeme.equals(stmt.superclass.name.lexeme)) {
             Lox.error(stmt.superclass.name,
@@ -316,7 +320,6 @@ class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
                 throw new RuntimeError(expr.operator,
                     "Operands must be two numbers or two strings.");
-                break;
             case MINUS:
                 checkNumberOperands(expr.operator, left, right);
                 return (double)left - (double)right;

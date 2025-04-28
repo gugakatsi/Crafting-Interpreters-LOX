@@ -1,3 +1,5 @@
+package LOXLANG;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -56,8 +58,7 @@ public class Lox {
     resolver.resolve(statements);
 
     if (hadError) return;
-
-    System.out.println(new AstPrinter().print(expression));
+    
     interpreter.interpret(statements);
   }
 
